@@ -9,9 +9,10 @@ A simple, modular expense tracker app with a Tkinter GUI, matplotlib charts, and
 - Save/load from `expenses.csv`
 - Sort, filter, and export options
 
+
 ## DEMO
 
-- ![Pie Chart](static/pie_chart.png)
+![Pie Chart](static/pie_chart.png)
 
 
 ## How to Run
