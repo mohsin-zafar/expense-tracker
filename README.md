@@ -11,7 +11,7 @@ A simple, modular expense tracker app with a Tkinter GUI, matplotlib charts, and
 
 ## DEMO
 
-- ![Pie Chart](screenshots/pie_chart.png)
+- ![Pie Chart](static/pie_chart.png)
 
 
 ## How to Run
