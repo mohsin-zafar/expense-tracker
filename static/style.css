@@ -1,0 +1,211 @@
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(0,0,0,0.13);
+    }
+    
+        body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        padding: 32px 36px 36px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 18px;
+        color: #2d6cdf;
+        letter-spacing: 1px;
+        font-weight: 700;
+        font-size: 2.1em;
+    }
+
+    form#expense-form {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+        background: #fafbfc;
+        border-radius: 8px;
+        padding: 14px 8px 8px 8px;
+        box-shadow: 0 1px 4px rgba(44,108,223,0.04);
+    }
+    form#expense-form input,
+    form#expense-form select {
+        padding: 8px 12px;
+        border: 1.2px solid #dbeafe;
+        border-radius: 5px;
+        font-size: 1em;
+        background: #fff;
+        transition: border 0.2s;
+    }
+    form#expense-form input:focus,
+    form#expense-form select:focus {
+        border: 1.2px solid #2d6cdf;
+        outline: none;
+    }
+    form#expense-form button {
+        background: #2d6cdf;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        padding: 9px 20px;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: 600;
+        box-shadow: 0 1px 4px rgba(44,108,223,0.08);
+        transition: background 0.2s, transform 0.1s;
+    }
+    form#expense-form button:hover {
+        background: #174ea6;
+        transform: translateY(-1px) scale(1.03);
+    }
+
+    .filters {
+        margin-bottom: 10px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    .filters select, .filters button {
+        padding: 7px 12px;
+        border-radius: 5px;
+        border: 1.2px solid #dbeafe;
+        margin: 0 4px;
+        font-size: 1em;
+        background: #fff;
+        transition: border 0.2s;
+    }
+    .filters select:focus, .filters button:focus {
+        border: 1.2px solid #2d6cdf;
+        outline: none;
+    }
+    .filters button {
+        background: #2d6cdf;
+        color: #fff;
+        border: none;
+        font-weight: 600;
+        transition: background 0.2s, transform 0.1s;
+    }
+    .filters button:hover {
+        background: #174ea6;
+        transform: translateY(-1px) scale(1.03);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 15px;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(44,108,223,0.04);
+    }
+    table th, table td {
+        border: none;
+        padding: 10px 8px;
+        text-align: center;
+        font-size: 1em;
+    }
+    table th {
+        background: #e7f0fd;
+        color: #2d6cdf;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    table tr:nth-child(even) td {
+        background: #f6faff;
+    }
+    table tr:hover td {
+        background: #e7f0fd;
+        transition: background 0.2s;
+    }
+
+    .delete-btn {
+        background: #e53e3e;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-size: 0.98em;
+        font-weight: 600;
+        box-shadow: 0 1px 4px rgba(229,62,62,0.08);
+        transition: background 0.2s, transform 0.1s;
+    }
+    .delete-btn:hover {
+        background: #a71d2a;
+        transform: translateY(-1px) scale(1.03);
+    }
+
+    .totals {
+        margin: 15px 0 10px 0;
+        background: #f6faff;
+        padding: 12px 16px;
+        border-radius: 8px;
+        color: #2d6cdf;
+        font-weight: 600;
+        box-shadow: 0 1px 4px rgba(44,108,223,0.04);
+    }
+    .totals ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 18px;
+    }
+    .totals li {
+        font-size: 1em;
+    }
+
+    .charts, .export {
+        text-align: center;
+        margin: 10px 0;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+    .charts button, .export button {
+        background: #2d6cdf;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        padding: 9px 20px;
+        margin: 0 4px;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: 600;
+        box-shadow: 0 1px 4px rgba(44,108,223,0.08);
+        transition: background 0.2s, transform 0.1s;
+    }
+    .charts button:hover, .export button:hover {
+        background: #174ea6;
+        transform: translateY(-1px) scale(1.03);
+    }

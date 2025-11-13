@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Expense Tracker</h1>
+        <form id="expense-form" method="POST" action="/add">
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="number" name="amount" placeholder="Amount" step="0.01" required>
+            <select name="category" required>
+                <option value="">Category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Rent">Rent</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Misc">Misc</option>
+            </select>
+            <input type="date" name="date" value="{{ today }}" required>
+            <button type="submit">Add Expense</button>
+        </form>
+        <div class="filters">
+            <form method="GET" action="/">
+                <select name="filter_category">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if filter_category==cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+                <select name="sort_by">
+                    <option value="date" {% if sort_by=='date' %}selected{% endif %}>Sort by Date</option>
+                    <option value="amount" {% if sort_by=='amount' %}selected{% endif %}>Sort by Amount</option>
+                </select>
+                <button type="submit">Apply</button>
+            </form>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for exp in expenses %}
+                <tr>
+                    <td>{{ exp[0] }}</td>
+                    <td>${{ '%.2f'|format(exp[1]|float) }}</td>
+                    <td>{{ exp[2] }}</td>
+                    <td>{{ exp[3] }}</td>
+                    <td>
+                        <form method="POST" action="/delete" style="display:inline;">
+                            <input type="hidden" name="index" value="{{ loop.index0 }}">
+                            <button type="submit" class="delete-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="totals">
+            <p><strong>Total:</strong> ${{ total }}</p>
+            <ul>
+                {% for cat, amt in category_totals.items() %}
+                <li>{{ cat }}: ${{ '%.2f'|format(amt) }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="charts">
+            <a href="/pie_chart"><button>Pie Chart</button></a>
+            <a href="/line_chart"><button>Line Chart</button></a>
+        </div>
+        <div class="export">
+            <a href="/export"><button>Export CSV</button></a>
+        </div>
+    </div>
+</body>
+</html>
